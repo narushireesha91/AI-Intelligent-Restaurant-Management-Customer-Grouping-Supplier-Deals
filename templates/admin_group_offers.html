@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Group Offers</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/admin">'👨‍💼' Admin Dashboard</a>
+    <a href="/customer-groups">'👥' Groups</a>
+    <a href="/menu">'🍽️' Menu</a>
+</div>
+
+<div class="container">
+
+    <h1>'🎁' Group Offers Management</h1>
+
+    <div class="card">
+
+        <h2>'➕' Create New Group Offer</h2>
+
+        <form action="/admin/group-offers/add" method="POST">
+
+            <label>Select Customer Group</label>
+            <select name="group_id" required>
+
+                <option value="">-- Select Group --</option>
+
+                {% for group in groups %}
+                    <option value="{{ group.id }}">
+                        {{ group.group_name }}
+                    </option>
+                {% endfor %}
+
+            </select>
+
+            <br><br>
+
+            <label>Offer Title</label>
+            <input type="text"
+                   name="offer_title"
+                   placeholder="Example: Biryani Special Offer"
+                   required>
+
+            <br><br>
+
+            <label>Description</label>
+            <textarea name="description"
+                      placeholder="Enter offer details"></textarea>
+
+            <br><br>
+
+            <label>Discount (%)</label>
+            <input type="number"
+                   name="discount"
+                   min="0"
+                   max="100"
+                   required>
+
+            <br><br>
+
+            <label>Expiry Date</label>
+            <input type="date"
+                   name="expiry_date"
+                   required>
+
+            <br><br>
+
+            <button type="submit">
+                ➕ Create Offer
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>Existing Group Offers</h2>
+
+        {% if offers %}
+
+            {% for offer in offers %}
+
+                <div class="offer">
+
+                    <h3>🎁 {{ offer.offer_title }}</h3>
+
+                    <p>{{ offer.description }}</p>
+
+                    <p>
+                        <strong>Discount:</strong>
+                        {{ offer.discount }}%
+                    </p>
+
+                    <p>
+                        <strong>Expiry:</strong>
+                        {{ offer.expiry_date }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ offer.status }}
+                    </p>
+
+                </div>
+
+                <hr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No group offers created yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

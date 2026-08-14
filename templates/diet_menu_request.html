@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Diet Menu Request</title>
+</head>
+
+<body>
+
+    <h1>🥗 Diet Menu Request</h1>
+
+    <form action="/diet-menu-request" method="POST">
+
+        <label>Diet Preference:</label><br>
+        <select name="preference" required>
+            <option value="">Select Preference</option>
+            <option value="Vegetarian">Vegetarian</option>
+            <option value="Non-Vegetarian">Non-Vegetarian</option>
+            <option value="Vegan">Vegan</option>
+        </select>
+
+        <br><br>
+
+        <label>Health Goal:</label><br>
+        <select name="health_goal" required>
+            <option value="">Select Goal</option>
+            <option value="Weight Loss">Weight Loss</option>
+            <option value="Weight Gain">Weight Gain</option>
+            <option value="Healthy Diet">Healthy Diet</option>
+            <option value="Muscle Building">Muscle Building</option>
+        </select>
+
+        <br><br>
+
+        <label>Additional Requirements:</label><br>
+        <textarea
+            name="description"
+            rows="5"
+            cols="40"
+            placeholder="Enter your food preferences or requirements">
+        </textarea>
+
+        <br><br>
+
+        <button type="submit">Submit Diet Request</button>
+
+    </form>
+
+    <br>
+
+    <a href="/menu">Back to Menu</a>
+
+</body>
+</html>

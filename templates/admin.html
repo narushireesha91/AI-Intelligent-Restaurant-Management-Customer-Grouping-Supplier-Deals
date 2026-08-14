@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Panel - Restaurant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/">🏠 Home</a>
+    <a href="/menu">🍽️ Menu</a>
+    <a href="/cart">🛒 Cart</a>
+    <a href="/orders">📋 Orders</a>
+    <a href="/admin">👨‍💼 Admin</a>
+</div>
+
+<div class="container">
+
+    <h1>👨‍💼 Restaurant Admin Panel</h1>
+
+    <div class="card">
+
+        <h2>➕ Add New Menu Item</h2>
+
+        <form action="/admin/add-menu" method="POST">
+
+            <label>Food Name:</label><br>
+            <input type="text" name="name" required><br><br>
+
+            <label>Category:</label><br>
+            <input type="text" name="category" required><br><br>
+
+            <label>Price:</label><br>
+            <input type="number" name="price" step="0.01" required><br><br>
+
+            <label>Description:</label><br>
+            <textarea name="description"></textarea><br><br>
+
+            <button type="submit">➕ Add Menu Item</button>
+
+        </form>
+
+    </div>
+
+    <h2>🍽️ Current Menu Items</h2>
+
+    {% for item in menus %}
+
+    <div class="card">
+
+        <h2>{{ item.name }}</h2>
+
+        <p>
+            <strong>Category:</strong>
+            {{ item.category }}
+        </p>
+
+        <p>
+            <strong>Price:</strong>
+            ₹{{ item.price }}
+        </p>
+
+        <p>{{ item.description }}</p>
+
+        <form action="/admin/delete-menu/{{ item.id }}" method="POST">
+            <button type="submit">🗑️ Delete</button>
+        </form>
+
+        <br>
+
+        <a href="/admin/edit-menu/{{ item.id }}">✏️ Edit</a>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+
+</body>
+</html>

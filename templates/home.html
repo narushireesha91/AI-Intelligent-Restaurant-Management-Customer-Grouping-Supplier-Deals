@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AI Intelligent Restaurant Management, Customer Grouping & Supplier Deals System</title>
+
+    <style>
+    * {
+        box-sizing: border-box;
+    }
+
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: #f7f7f7;
+        color: #222;
+    }
+
+    header {
+        background: #171717;
+        color: white;
+        padding: 18px 50px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    header h1 {
+        margin: 0;
+        font-size: 25px;
+    }
+
+    nav a {
+        color: white;
+        text-decoration: none;
+        margin-left: 22px;
+        font-weight: bold;
+    }
+
+    nav a:hover {
+        color: #ffb703;
+    }
+
+    .hero {
+        min-height: 430px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        text-align: center;
+        padding: 60px 20px;
+        background:
+            linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0.55)),
+            url("https://images.unsplash.com/photo-1515003197210-e0cd71810b5f")
+            center/cover;
+        color: white;
+    }
+
+    .hero h2 {
+        font-size: 48px;
+        margin: 10px 0;
+    }
+
+    .hero p {
+        font-size: 20px;
+        max-width: 650px;
+        margin-bottom: 25px;
+    }
+
+    .button {
+        display: inline-block;
+        padding: 11px 22px;
+        background: #ff7a00;
+        color: white;
+        text-decoration: none;
+        border-radius: 25px;
+        font-weight: bold;
+        border: none;
+        cursor: pointer;
+    }
+
+    .button:hover {
+        background: #e56700;
+    }
+
+    .section {
+        padding: 55px 6%;
+    }
+
+    .section h2 {
+        text-align: center;
+        font-size: 30px;
+        margin-bottom: 35px;
+    }
+
+    .food-container {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 28px;
+        max-width: 1200px;
+        margin: auto;
+    }
+
+    .food-card {
+        background: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 5px 18px rgba(0,0,0,0.12);
+        text-align: center;
+        padding-bottom: 22px;
+        transition: 0.3s;
+    }
+
+    .food-card:hover {
+        transform: translateY(-7px);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.18);
+    }
+
+    .food-card img {
+        width: 100%;
+        height: 190px;
+        object-fit: cover;
+    }
+
+    .food-card h3 {
+        font-size: 21px;
+        margin: 18px 10px 8px;
+    }
+
+    .food-card p {
+        color: #666;
+        margin: 7px 15px;
+    }
+
+    .price {
+        color: #e56700 !important;
+        font-size: 20px;
+        font-weight: bold;
+        margin: 12px !important;
+    }
+
+    footer {
+        background: #171717;
+        color: white;
+        text-align: center;
+        padding: 25px;
+        margin-top: 20px;
+    }
+
+    @media (max-width: 768px) {
+
+        header {
+            padding: 18px 20px;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        nav a {
+            margin: 5px;
+            display: inline-block;
+        }
+
+        .hero h2 {
+            font-size: 34px;
+        }
+
+        .hero p {
+            font-size: 17px;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<header>
+
+    <h1>🍽️ AI Intelligent </h1>
+
+    <nav>
+        <a href="/">Home</a>
+        <a href="/menu">Menu</a>
+        <a href="/cart">Cart</a>
+        <a href="/login">Login</a>
+        <a href="/register">Register</a>
+        <a href="/supplier-deals">🤝 Supplier Deals</a>
+    </nav>
+
+</header>
+
+
+<section class="hero">
+
+    <h2>Welcome to AI Intelligent Restaurant Management, Customer Grouping & Supplier Deals System</h2>
+
+    <p>
+        Delicious food, smart ordering and personalized restaurant services.
+    </p>
+
+    <a href="/menu" class="button">
+        Explore Menu
+    </a>
+
+</section>
+
+
+<section class="section">
+
+    <h2>🍴 Popular Food Items</h2>
+
+    <div class="food-container">
+        {% for item in menu_items %}
+
+<div class="food-card">
+
+    {% if item.image %}
+        <img src="{{ item.image }}"
+             alt="{{ item.name }}"
+             style="width:100%; height:220px; object-fit:cover; border-radius:12px;">
+    {% endif %}
+
+    <h3>{{ item.name }}</h3>
+    <p>{{ item.category }}</p>
+    <p>{{ item.description }}</p>
+
+    <p class="price">₹{{ item.price }}</p>
+
+    <a href="/menu" class="button">View Menu</a>
+
+</div>
+
+{% endfor %}
+</section>
+
+
+<section class="section">
+
+    <h2>⭐ Today's Special</h2>
+
+    <div class="food-container">
+
+        {% for item in special_items %}
+
+        <div class="food-card">
+
+            {% if item.image %}
+                <img src="{{ item.image }}" alt="{{ item.name }}">
+            {% endif %}
+
+            <h3>{{ item.name }}</h3>
+
+            <p>{{ item.description }}</p>
+
+            <p class="price">
+                ₹{{ item.price }}
+            </p>
+
+            <a href="/special-items" class="button">
+                View Special
+            </a>
+
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+</section>
+
+
+<section class="section">
+
+    <h2>✨ Smart Restaurant Services</h2>
+
+    <div class="food-container">
+
+        <div class="food-card">
+            <h3>👥 Customer Groups</h3>
+            <p>
+                Join customer groups and get personalized group offers.
+            </p>
+            <a href="/customer-groups" class="button">
+                View Groups
+            </a>
+        </div>
+
+        <div class="food-card">
+            <h3>🥗 Diet Menu</h3>
+            <p>
+                Request a customized diet plan based on your preferences.
+            </p>
+            <a href="/diet-menu-request" class="button">
+                Request Diet Menu
+            </a>
+        </div>
+
+        <div class="food-card">
+            <h3>🎁 Group Offers</h3>
+            <p>
+                View special offers available for your customer group.
+            </p>
+            <a href="/group-offers" class="button">
+                View Offers
+            </a>
+        </div>
+
+        <div class="food-card">
+            <h3>📋 My Diet Menu</h3>
+            <p>
+                View your submitted and approved diet menu requests.
+            </p>
+            <a href="/my-diet-menu" class="button">
+                My Diet Menu
+            </a>
+        </div>
+
+    </div>
+    <footer>
+        <p>© 2025-2026 AI Intelligent Restaurant Management System</p>
+    </footer>
+</section>
+</body>
+</html>

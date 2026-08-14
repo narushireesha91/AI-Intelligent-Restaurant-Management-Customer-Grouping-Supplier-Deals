@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supplier's Page</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/">🏠 Home</a>
+    <a href="/menu">🍽️ Menu</a>
+    <a href="/supplier">🤝 Supplier</a>
+</div>
+
+<div class="container">
+
+    <h1>🤝 Supplier Deal Management</h1>
+
+    <div class="card">
+
+        <h2>Add Supplier Product</h2>
+
+        <form action="/supplier/add" method="POST">
+
+            <label>Supplier Name</label>
+            <input type="text" name="name" required>
+
+            <br><br>
+
+            <label>Email</label>
+            <input type="email" name="email" required>
+
+            <br><br>
+
+            <label>Product Name</label>
+            <input type="text" name="product_name" required>
+
+            <br><br>
+
+            <label>Description</label>
+            <textarea name="description"></textarea>
+
+            <br><br>
+
+            <label>Price</label>
+            <input type="number"
+                   name="price"
+                   step="0.01"
+                   min="0"
+                   required>
+
+            <br><br>
+
+            <button type="submit">
+                ➕ Submit Product
+            </button>
+
+        </form>
+
+    </div>
+
+
+    <div class="card">
+
+        <h2>My Submitted Products</h2>
+
+        {% if suppliers %}
+
+            {% for supplier in suppliers %}
+
+                <div class="offer">
+
+                    <h3>{{ supplier.product_name }}</h3>
+
+                    <p>{{ supplier.description }}</p>
+
+                    <p>
+                        <strong>Price:</strong>
+                        ₹{{ supplier.price }}
+                    </p>
+
+                    <p>
+                        <strong>Status:</strong>
+                        {{ supplier.status }}
+                    </p>
+
+                </div>
+
+                <hr>
+
+            {% endfor %}
+
+        {% else %}
+
+            <p>No supplier products submitted yet.</p>
+
+        {% endif %}
+
+    </div>
+
+</div>
+
+</body>
+</html>

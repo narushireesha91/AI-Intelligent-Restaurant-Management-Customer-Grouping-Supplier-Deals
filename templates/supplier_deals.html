@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Supplier Deals</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/">🏠 Home</a>
+    <a href="/menu">🍽️ Menu</a>
+    <a href="/supplier">🤝 Supplier</a>
+</div>
+
+<div class="container">
+
+    <h1>🤝 Supplier Deals</h1>
+
+    {% if suppliers %}
+
+        {% for supplier in suppliers %}
+
+            <div class="card">
+
+                <h2>{{ supplier.product_name }}</h2>
+
+                <p>
+                    <strong>Supplier:</strong>
+                    {{ supplier.name }}
+                </p>
+
+                <p>{{ supplier.description }}</p>
+
+                <p>
+                    <strong>Price:</strong>
+                    ₹{{ supplier.price }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ supplier.status }}
+                </p>
+
+            </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card">
+            <p>No approved supplier deals available.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

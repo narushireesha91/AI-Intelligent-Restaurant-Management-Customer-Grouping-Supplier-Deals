@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin - Diet Menu Requests</title>
+</head>
+
+<body>
+
+    <h1>🥗 Diet Menu Requests</h1>
+
+    {% if requests %}
+
+    <table border="1" cellpadding="10">
+        <tr>
+            <th>ID</th>
+            <th>User ID</th>
+            <th>Preference</th>
+            <th>Health Goal</th>
+            <th>Description</th>
+            <th>Status</th>
+            <th>Action</th>
+        </tr>
+
+        {% for item in requests %}
+        <tr>
+            <td>{{ item.id }}</td>
+            <td>{{ item.user_id }}</td>
+            <td>{{ item.preference }}</td>
+            <td>{{ item.health_goal }}</td>
+            <td>{{ item.description }}</td>
+            <td>{{ item.status }}</td>
+
+            <td>
+                <form action="/admin/diet-menu/{{ item.id }}/approve"
+                      method="POST">
+
+                    <button type="submit">
+                        ✅ Approve
+                    </button>
+
+                </form>
+
+                <br>
+
+                <form action="/admin/diet-menu/{{ item.id }}/reject"
+                      method="POST">
+
+                    <button type="submit">
+                        ❌ Reject
+                    </button>
+
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No diet menu requests available.</p>
+
+    {% endif %}
+
+</body>
+</html>

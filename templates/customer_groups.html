@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Customer Groups</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/">🏠 Home</a>
+    <a href="/menu">🍽️ Menu</a>
+    <a href="/cart">🛒 Cart</a>
+    <a href="/orders">📋 Orders</a>
+    <a href="/admin">👨‍💼 Admin</a>
+    <a href="/customer-groups">👥 Customer Groups</a>
+</div>
+
+<div class="container">
+
+    <h1>👥 Customer Groups</h1>
+
+    {% if groups %}
+
+        {% for group in groups %}
+
+        <div class="card">
+
+            <h2>🍽️ {{ group.name }} Customers</h2>
+
+            <p>
+                <strong>Customers in this group:</strong>
+                {{ group.customers }}
+            </p>
+
+            <p>
+                🎁 Special offers can be created for this group.
+            </p>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card">
+            <h2>No customer groups found.</h2>
+            <p>Customers will be grouped after they place orders.</p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

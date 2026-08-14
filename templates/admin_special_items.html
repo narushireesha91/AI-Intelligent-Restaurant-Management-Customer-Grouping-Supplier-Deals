@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin - Special Offers</title>
+</head>
+
+<body>
+
+    <h1>⭐ Special Offers</h1>
+
+    <h2>Add Special Offer</h2>
+
+    <form action="/admin/special-items/add" method="POST">
+
+        <label>Offer Name:</label><br>
+        <input type="text" name="name" placeholder="Chicken Biryani Combo" required>
+        <br><br>
+
+        <label>Description:</label><br>
+        <textarea name="description"
+                  placeholder="Chicken Biryani + Chicken 65"></textarea>
+        <br><br>
+
+        <label>Price:</label><br>
+        <input type="number" name="price" step="0.01" placeholder="199" required>
+        <br><br>
+
+        <label>Image URL:</label><br>
+        <input type="text"
+               name="image"
+               placeholder="Paste image URL here">
+        <br><br>
+
+        <button type="submit">Add Special Offer</button>
+
+    </form>
+
+    <hr>
+
+    <h2>Available Special Offers</h2>
+
+    {% if items %}
+
+        {% for item in items %}
+
+            <div>
+
+                <h3>{{ item.name }}</h3>
+
+                {% if item.image %}
+                    <img src="{{ item.image }}"
+                         alt="{{ item.name }}"
+                         width="200">
+                {% endif %}
+
+                <p>{{ item.description }}</p>
+
+                <p>
+                    <strong>₹{{ item.price }}</strong>
+                </p>
+
+                <p>
+                    Status:
+                    {% if item.available %}
+                        Available
+                    {% else %}
+                        Not Available
+                    {% endif %}
+                </p>
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No special offers available.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/admin">Back to Admin</a>
+    <br>
+    <a href="/special-items">View Special Offers</a>
+
+</body>
+</html>

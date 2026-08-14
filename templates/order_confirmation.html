@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Order Confirmation</title>
+</head>
+
+<body>
+
+    <h1>🎉 Order Placed Successfully!</h1>
+
+    <h2>Order ID: {{ order.id }}</h2>
+
+    <h3>Total Amount: ₹{{ "%.2f"|format(total) }}</h3>
+
+    <p>Status: {{ order.status }}</p>
+
+    <br>
+
+    <a href="/menu">Continue Shopping</a>
+    <br>
+    <a href="/orders">View My Orders</a>
+
+</body>
+</html>

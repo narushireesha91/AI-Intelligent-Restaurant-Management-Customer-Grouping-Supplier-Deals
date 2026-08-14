@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Group Offers</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="nav">
+    <a href="/">🏠 Home</a>
+    <a href="/menu">🍽️ Menu</a>
+    <a href="/cart">🛒 Cart</a>
+    <a href="/orders">📋 Orders</a>
+    <a href="/my-groups">👥 My Groups</a>
+    <a href="/group-offers">🎁 Group Offers</a>
+</div>
+
+<div class="container">
+
+    <h1>🎁 Group Offers</h1>
+
+    {% if offers %}
+
+        {% for offer in offers %}
+
+        <div class="card">
+
+            <h2>🎁 {{ offer.offer_title }}</h2>
+
+            <p>{{ offer.description }}</p>
+
+            <p>
+                <strong>Discount:</strong>
+                {{ offer.discount }}%
+            </p>
+
+            <p>
+                <strong>Valid Until:</strong>
+                {{ offer.expiry_date }}
+            </p>
+
+            <p>
+                <strong>Status:</strong>
+                {{ offer.status }}
+            </p>
+
+            <button>Claim Offer</button>
+
+        </div>
+
+        {% endfor %}
+
+    {% else %}
+
+        <div class="card">
+            <h2>No Group Offers Available</h2>
+            <p>
+                Special offers will appear here when they are
+                created for your customer group.
+            </p>
+        </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

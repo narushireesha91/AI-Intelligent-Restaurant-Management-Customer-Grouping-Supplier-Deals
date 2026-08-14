@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Diet Menu</title>
+</head>
+
+<body>
+
+    <h1>🥗 My Diet Menu</h1>
+
+    {% if requests %}
+
+        {% for item in requests %}
+
+            <div>
+                <h2>Diet Request #{{ item.id }}</h2>
+
+                <p>
+                    <strong>Preference:</strong>
+                    {{ item.preference }}
+                </p>
+
+                <p>
+                    <strong>Health Goal:</strong>
+                    {{ item.health_goal }}
+                </p>
+
+                <p>
+                    <strong>Status:</strong>
+                    {{ item.status }}
+                </p>
+
+                {% if item.status == "Approved" %}
+                    <h3>✅ Your Approved Diet Plan</h3>
+                    <p>{{ item.diet_plan }}</p>
+                {% elif item.status == "Pending" %}
+                    <p>⏳ Your request is waiting for admin approval.</p>
+                {% else %}
+                    <p>❌ Your diet request was rejected.</p>
+                {% endif %}
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No diet menu requests found.</p>
+
+    {% endif %}
+
+    <br>
+
+    <a href="/diet-menu-request">Request New Diet Menu</a>
+    <br><br>
+    <a href="/menu">Back to Menu</a>
+
+</body>
+</html>

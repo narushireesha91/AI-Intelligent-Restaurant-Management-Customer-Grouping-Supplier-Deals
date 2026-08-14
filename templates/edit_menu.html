@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Menu Item</title>
+</head>
+<body>
+
+    <h1>✏️ Edit Menu Item</h1>
+
+    <form action="/admin/edit-menu/{{ item.id }}" method="POST">
+
+        <label>Food Name:</label><br>
+        <input type="text" name="name" value="{{ item.name }}" required><br><br>
+
+        <label>Category:</label><br>
+        <input type="text" name="category" value="{{ item.category }}" required><br><br>
+
+        <label>Price:</label><br>
+        <input type="number" name="price" step="0.01" value="{{ item.price }}" required><br><br>
+
+        <label>Description:</label><br>
+        <textarea name="description">{{ item.description }}</textarea><br><br>
+        <label>Image URL:</label><br>
+        <input type="url"
+               name="image"
+               value="{{ item.image or '' }}"
+               placeholder="Paste food image 
+        URL here"><br><br>
+        <button type="submit">💾 Update Menu Item</button>
+
+    </form>
+
+    <br>
+
+    <a href="/admin">← Back to Admin</a>
+
+</body>
+</html>
